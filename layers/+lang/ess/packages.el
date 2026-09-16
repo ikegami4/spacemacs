@@ -81,6 +81,10 @@
            ;; ("\\.[Jj][Mm][Dd]\\'" . ess-jags-mode)
            ;; I commented out the previous three lines so that I can see whether the following warning will disappper
            ;; Package ess-jags-d is deprecated
+           ;; the error did not disappear
+           ;; the cause is ess package https://github.com/emacs-ess/ESS rather than layer
+           ;; I will ignore warning for now since I will not use JAGS https://mcmc-jags.sourceforge.io/
+           ;; https://en.wikipedia.org/wiki/Just_another_Gibbs_sampler
 
            )
     :commands (R stata julia SAS ess-julia-mode)
