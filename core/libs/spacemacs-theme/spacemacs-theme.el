@@ -92,10 +92,27 @@ to `auto', tags may not be properly aligned. "
   :type 'boolean
   :group 'spacemacs-theme)
 
+(defcustom spacemacs-theme-force-gui-colors nil
+  "If non-nil, use GUI colors in both the GUI and the terminal.
+
+This is ignored if `spacemacs-theme-force-terminal-colors' is non-nil."
+  :type 'boolean
+  :group 'spacemacs-theme)
+
+(defcustom spacemacs-theme-force-terminal-colors nil
+  "If non-nil, use terminal colors in both the GUI and the terminal.
+
+This overrides `spacemacs-theme-force-gui-colors' if both are non-nil."
+  :type 'boolean
+  :group 'spacemacs-theme)
+
+
 (defun create-spacemacs-theme (variant theme-name)
   (let* ((true-color-p (lambda ()
-                         (or (display-graphic-p)
-                             (= (tty-display-color-cells) 16777216))))
+                         (and (not spacemacs-theme-force-terminal-colors)
+                              (or spacemacs-theme-force-gui-colors
+                                  (display-graphic-p)
+                                  (= (tty-display-color-cells) 16777216)))))
          ;; Helper function to get custom color or default value
          (get-color (lambda (color-name default-value)
                       (or (alist-get color-name spacemacs-theme-custom-colors)
@@ -724,6 +741,13 @@ to `auto', tags may not be properly aligned. "
      `(lsp-ui-doc-background ((,class (:background ,bg2))))
      `(lsp-ui-doc-header ((,class (:foreground ,head1 :background ,head1-bg))))
      `(lsp-ui-sideline-code-action ((,class (:foreground ,comp))))
+     `(lsp-ui-peek-header ((,class (:foreground ,bg1 :background ,base))))
+     `(lsp-ui-peek-peek ((,class (:background ,bg2))))
+     `(lsp-ui-peek-list ((,class (:background ,bg2))))
+     `(lsp-ui-peek-highlight ((,class (:background ,highlight))))
+     `(lsp-ui-peek-line-number ((,class (:foreground ,base))))
+     `(lsp-ui-peek-selection ((,class (:background ,bg3))))
+     `(lsp-ui-peek-filename ((,class (:foreground ,base))))
 
 ;;;;; magit
      `(magit-blame-culprit ((,class :background ,yellow-bg :foreground ,yellow)))
@@ -917,6 +941,9 @@ to `auto', tags may not be properly aligned. "
      `(powerline-active2 ((,class (:background ,act2 :foreground ,base))))
      `(powerline-inactive1 ((,class (:background ,bg2 :foreground ,base))))
      `(powerline-inactive2 ((,class (:background ,bg2 :foreground ,base))))
+
+;;;;; pulse
+     `(pulse-highlight-start-face ((,class (:background ,blue-bg-s))))
 
 ;;;;; rainbow-delimiters
      `(rainbow-delimiters-depth-1-face ((,class :foreground ,keyword)))

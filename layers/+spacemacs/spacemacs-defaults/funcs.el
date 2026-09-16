@@ -1071,7 +1071,7 @@ Possible values:
   "Return a list of buffers to display automatically when splitting windows.
 
 This excludes ephemeral buffers (those whose names begin with a
-space), unless they are visitin a file, just as `list-buffers' does."
+space), unless they are visiting a file, just as `list-buffers' does."
   (seq-remove
    (lambda (b)
      (and (string= (substring (buffer-name b) 0 1) " ")
@@ -1333,7 +1333,7 @@ useful to use full screen on macOS without animations."
   (cond
    ((spacemacs/system-is-mswindows)
     (w32-shell-execute "open" (replace-regexp-in-string "/" "\\\\" file-path)))
-   ((spacemacs/system-is-mac) (shell-command (format "open \"%s\"" file-path)))
+   ((spacemacs/system-is-mac) (call-process "open" nil nil nil file-path))
    ((spacemacs/system-is-linux) (let ((process-connection-type nil))
                                   (start-process "" nil "xdg-open" file-path)))))
 
@@ -1362,7 +1362,8 @@ the default explorer."
 (defun spacemacs/copy-whole-buffer-to-clipboard ()
   "Copy entire buffer to clipboard."
   (interactive)
-  (clipboard-kill-ring-save (point-min) (point-max)))
+  (clipboard-kill-ring-save (point-min) (point-max))
+  (message "Copied entire buffer to clipboard."))
 
 (defun spacemacs/copy-clipboard-to-whole-buffer ()
   "Copy clipboard and replace buffer."

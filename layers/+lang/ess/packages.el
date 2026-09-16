@@ -51,43 +51,7 @@
 
 (defun ess/init-ess ()
   (use-package ess
-    :mode (("\\.sp\\'"           . S-mode)
-           ("/R/.*\\.q\\'"       . R-mode)
-           ("\\.[qsS]\\'"        . S-mode)
-           ("\\.ssc\\'"          . S-mode)
-           ("\\.SSC\\'"          . S-mode)
-           ("\\.[rR]\\'"         . R-mode)
-           ("\\.[rR]nw\\'"       . Rnw-mode)
-           ("\\.[sS]nw\\'"       . Snw-mode)
-           ("\\.[rR]profile\\'"  . R-mode)
-           ("NAMESPACE\\'"       . R-mode)
-           ("CITATION\\'"        . R-mode)
-           ("\\.omg\\'"          . omegahat-mode)
-           ("\\.hat\\'"          . omegahat-mode)
-           ("\\.lsp\\'"          . XLS-mode)
-           ("\\.do\\'"           . STA-mode)
-           ("\\.ado\\'"          . STA-mode)
-           ("\\.[Ss][Aa][Ss]\\'" . SAS-mode)
-           ("\\.[Ss]t\\'"        . S-transcript-mode)
-           ("\\.Sout"            . S-transcript-mode)
-           ("\\.[Rr]out"         . R-transcript-mode)
-           ("\\.Rd\\'"           . Rd-mode)
-           ("\\.[Bb][Uu][Gg]\\'" . ess-bugs-mode)
-           ("\\.[Bb][Oo][Gg]\\'" . ess-bugs-mode)
-           ("\\.[Bb][Mm][Dd]\\'" . ess-bugs-mode)
-
-           ;; ("\\.[Jj][Aa][Gg]\\'" . ess-jags-mode)
-           ;; ("\\.[Jj][Oo][Gg]\\'" . ess-jags-mode)
-           ;; ("\\.[Jj][Mm][Dd]\\'" . ess-jags-mode)
-           ;; I commented out the previous three lines so that I can see whether the following warning will disappper
-           ;; Package ess-jags-d is deprecated
-           ;; the error did not disappear
-           ;; the cause is ess package https://github.com/emacs-ess/ESS rather than layer
-           ;; I will ignore warning for now since I will not use JAGS https://mcmc-jags.sourceforge.io/
-           ;; https://en.wikipedia.org/wiki/Just_another_Gibbs_sampler
-
-           )
-    :commands (R stata julia SAS ess-julia-mode)
+    :defer t
     :init
     (progn
       (setq ess-use-company nil
