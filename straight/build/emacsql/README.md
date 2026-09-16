@@ -1,1 +1,0 @@
-/home/ikegami/.emacs.d/straight/repos/emacsql/README.md
