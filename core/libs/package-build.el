@@ -11,7 +11,7 @@
 ;; Homepage: https://github.com/melpa/package-build
 ;; Keywords: maint tools
 
-;; Package-Version: 5.1.0
+;; Package-Version: 5.1.1
 ;; Package-Requires: (
 ;;     (emacs  "29.1")
 ;;     (compat "31.1"))
@@ -1561,7 +1561,7 @@ in `package-build-archive-dir'."
               "Unable to find files matching recipe patterns"))
           (when package-build-badge-data
             (package-build--write-badge-image
-             name version package-build-archive-dir)))
+             (concat name "-badge") version package-build-archive-dir)))
       (package-build--cleanup rcp))))
 
 (defun package-build--build-package (rcp files)
